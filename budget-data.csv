@@ -1,0 +1,73 @@
+Department,Month,MonthNo,Budget,Actual
+Marketing,Jan,1,7100,6600
+Marketing,Feb,2,7400,7300
+Marketing,Mar,3,7800,7600
+Marketing,Apr,4,8100,8900
+Marketing,May,5,8400,9100
+Marketing,Jun,6,8700,9900
+Marketing,Jul,7,7100,6700
+Marketing,Aug,8,7400,7600
+Marketing,Sep,9,7800,7300
+Marketing,Oct,10,8100,
+Marketing,Nov,11,8400,
+Marketing,Dec,12,8700,
+IT & Digital,Jan,1,10500,10400
+IT & Digital,Feb,2,11000,10000
+IT & Digital,Mar,3,11400,10700
+IT & Digital,Apr,4,11900,12000
+IT & Digital,May,5,12400,12300
+IT & Digital,Jun,6,12800,12100
+IT & Digital,Jul,7,10500,10500
+IT & Digital,Aug,8,11000,11400
+IT & Digital,Sep,9,11400,10400
+IT & Digital,Oct,10,11900,
+IT & Digital,Nov,11,12400,
+IT & Digital,Dec,12,12800,
+Operations,Jan,1,15800,17100
+Operations,Feb,2,16400,17200
+Operations,Mar,3,17200,17700
+Operations,Apr,4,17800,19800
+Operations,May,5,18600,19500
+Operations,Jun,6,19200,19700
+Operations,Jul,7,15800,16200
+Operations,Aug,8,16400,18000
+Operations,Sep,9,17200,18500
+Operations,Oct,10,17800,
+Operations,Nov,11,18600,
+Operations,Dec,12,19200,
+HR & Training,Jan,1,5200,5800
+HR & Training,Feb,2,5500,5900
+HR & Training,Mar,3,5700,6600
+HR & Training,Apr,4,6000,6200
+HR & Training,May,5,6200,6700
+HR & Training,Jun,6,6400,7200
+HR & Training,Jul,7,5200,5700
+HR & Training,Aug,8,5500,6300
+HR & Training,Sep,9,5700,6200
+HR & Training,Oct,10,6000,
+HR & Training,Nov,11,6200,
+HR & Training,Dec,12,6400,
+Sales,Jan,1,12000,11900
+Sales,Feb,2,12500,12700
+Sales,Mar,3,13100,13400
+Sales,Apr,4,13600,13500
+Sales,May,5,14100,14300
+Sales,Jun,6,14700,14600
+Sales,Jul,7,12000,12200
+Sales,Aug,8,12500,13400
+Sales,Sep,9,13100,13500
+Sales,Oct,10,13600,
+Sales,Nov,11,14100,
+Sales,Dec,12,14700,
+R&D,Jan,1,9000,8300
+R&D,Feb,2,9400,8800
+R&D,Mar,3,9800,11200
+R&D,Apr,4,10200,10700
+R&D,May,5,10600,11000
+R&D,Jun,6,11000,10000
+R&D,Jul,7,9000,9700
+R&D,Aug,8,9400,8500
+R&D,Sep,9,9800,9500
+R&D,Oct,10,10200,
+R&D,Nov,11,10600,
+R&D,Dec,12,11000,

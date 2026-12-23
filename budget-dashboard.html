@@ -1,0 +1,127 @@
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Budget Tracking Dashboard | Taha Yassine Chaibi</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+							<header id="header">
+								<a href="index.html" class="logo"> <img src="https://static-00.iconduck.com/assets.00/bag-icon-96x86-e7bmz4i7.png" 
+									loading="lazy" class="icon loaded" onload="LoadUtils.handleImageLoad(this);" onerror="LoadUtils.handleImageLoadError(this);" 
+									alt="bag icon" title="bag icon" style="max-width: 24px; max-height: 24px;" data-zoom="https://static-00.iconduck.com/assets.00/bag-icon-2048x1842-wqy36scw.png" 
+									data-alternate="https://d1rs1tqcxzgl1z.cloudfront.net/iconduck/image/upload/w_115,h_115,c_fit/f_png/e_colorize:0,co_rgb:000000/w_120,h_120,c_lpad/e_trim:1/w_96,h_96,c_fit/s3.prod/assets.00/asstxstccxew">
+									 &nbsp; <strong> Portfolio</strong></a>
+								<ul class="icons">
+									<li><a href="https://github.com/tahachaibi" target="_blank" class="icon brands fa-github"><span class="label">Github</span></a></li>
+									<li><a href="mailto:tahayassine.chaibi@gmail.com" target="_blank" class="icon brands fa-google"><span class="label">Google</span></a></li>
+									<li><a href="https://www.linkedin.com/in/tahayassinechaibi/" target="_blank" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
+								</ul>
+							</header>
+
+							<!-- Section -->
+								<style>
+									.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1em;margin:1em 0}
+									.kpi{border:1px solid #ddd;border-radius:6px;padding:.8em 1em;background:#fafafa}
+									.kpi small{display:block;color:#777;text-transform:uppercase;font-size:.7em;letter-spacing:.05em}
+									.kpi b{font-size:1.5em;color:#1f3a5f}
+									.kpi b.bad{color:#c0392b}.kpi b.good{color:#2e8b57}
+									.ctl{display:flex;flex-wrap:wrap;gap:1.5em;align-items:center;margin:1em 0}
+									.ctl select{min-width:150px}
+									.chartbox{border:1px solid #ddd;border-radius:6px;padding:1em;margin:1em 0;background:#fff}
+									.chartbox h4{margin-bottom:.5em}
+									.chartbox svg{width:100%;height:auto}
+									.st{padding:.15em .6em;border-radius:10px;font-size:.8em;font-weight:bold}
+									.st.OVER{background:#f8cbad}.st.WATCH{background:#ffe699}.st.OK{background:#c6e0b4}
+									.legend span{display:inline-block;margin-right:1.2em;font-size:.85em}
+									.legend i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:middle}
+								</style>
+								<section>
+									<header class="major">
+										<h2>Budget Tracking Dashboard</h2>
+									</header>
+									<p><em>Interactive demo built on <strong>fictional dummy data</strong>. Change the closed month or the department to see every figure update.</em></p>
+									<div class="ctl">
+										<label>Last closed month <select id="selM"></select></label>
+										<label>Department <select id="selD"></select></label>
+									</div>
+									<div class="kpis" id="kpis"></div>
+									<div class="chartbox"><h4>Budget vs Actual by department (YTD)</h4><div class="legend"><span><i style="background:#9db4d0"></i>Budget</span><span><i style="background:#1f3a5f"></i>Actual</span></div><div id="c1"></div></div>
+									<div class="chartbox"><h4 id="t2">Monthly budget vs actual</h4><div class="legend"><span><i style="background:#9db4d0"></i>Budget</span><span><i style="background:#c0392b"></i>Actual</span></div><div id="c2"></div></div>
+									<div class="chartbox"><h4>Department status</h4><div class="table-wrapper"><table id="tbl"></table></div></div>
+									<p>Status rule: <strong>OVER</strong> if YTD variance is above 5%, <strong>WATCH</strong> if above 0%, <strong>OK</strong> otherwise. The forecast equals YTD actual plus the average of the last 3 closed months times the remaining months. The same logic powers the <a href="budget-model.html">Excel &amp; VBA model</a>.</p>
+									<p>Built with HTML and JavaScript. The dataset is available as a <a href="budget-data.csv">CSV file</a> and can be loaded into Power BI or Tableau.</p>
+								</section>
+								<script>
+								var DATA=[{"d": "Marketing", "m": "Jan", "n": 1, "b": 7100, "a": 6600}, {"d": "Marketing", "m": "Feb", "n": 2, "b": 7400, "a": 7300}, {"d": "Marketing", "m": "Mar", "n": 3, "b": 7800, "a": 7600}, {"d": "Marketing", "m": "Apr", "n": 4, "b": 8100, "a": 8900}, {"d": "Marketing", "m": "May", "n": 5, "b": 8400, "a": 9100}, {"d": "Marketing", "m": "Jun", "n": 6, "b": 8700, "a": 9900}, {"d": "Marketing", "m": "Jul", "n": 7, "b": 7100, "a": 6700}, {"d": "Marketing", "m": "Aug", "n": 8, "b": 7400, "a": 7600}, {"d": "Marketing", "m": "Sep", "n": 9, "b": 7800, "a": 7300}, {"d": "Marketing", "m": "Oct", "n": 10, "b": 8100, "a": null}, {"d": "Marketing", "m": "Nov", "n": 11, "b": 8400, "a": null}, {"d": "Marketing", "m": "Dec", "n": 12, "b": 8700, "a": null}, {"d": "IT & Digital", "m": "Jan", "n": 1, "b": 10500, "a": 10400}, {"d": "IT & Digital", "m": "Feb", "n": 2, "b": 11000, "a": 10000}, {"d": "IT & Digital", "m": "Mar", "n": 3, "b": 11400, "a": 10700}, {"d": "IT & Digital", "m": "Apr", "n": 4, "b": 11900, "a": 12000}, {"d": "IT & Digital", "m": "May", "n": 5, "b": 12400, "a": 12300}, {"d": "IT & Digital", "m": "Jun", "n": 6, "b": 12800, "a": 12100}, {"d": "IT & Digital", "m": "Jul", "n": 7, "b": 10500, "a": 10500}, {"d": "IT & Digital", "m": "Aug", "n": 8, "b": 11000, "a": 11400}, {"d": "IT & Digital", "m": "Sep", "n": 9, "b": 11400, "a": 10400}, {"d": "IT & Digital", "m": "Oct", "n": 10, "b": 11900, "a": null}, {"d": "IT & Digital", "m": "Nov", "n": 11, "b": 12400, "a": null}, {"d": "IT & Digital", "m": "Dec", "n": 12, "b": 12800, "a": null}, {"d": "Operations", "m": "Jan", "n": 1, "b": 15800, "a": 17100}, {"d": "Operations", "m": "Feb", "n": 2, "b": 16400, "a": 17200}, {"d": "Operations", "m": "Mar", "n": 3, "b": 17200, "a": 17700}, {"d": "Operations", "m": "Apr", "n": 4, "b": 17800, "a": 19800}, {"d": "Operations", "m": "May", "n": 5, "b": 18600, "a": 19500}, {"d": "Operations", "m": "Jun", "n": 6, "b": 19200, "a": 19700}, {"d": "Operations", "m": "Jul", "n": 7, "b": 15800, "a": 16200}, {"d": "Operations", "m": "Aug", "n": 8, "b": 16400, "a": 18000}, {"d": "Operations", "m": "Sep", "n": 9, "b": 17200, "a": 18500}, {"d": "Operations", "m": "Oct", "n": 10, "b": 17800, "a": null}, {"d": "Operations", "m": "Nov", "n": 11, "b": 18600, "a": null}, {"d": "Operations", "m": "Dec", "n": 12, "b": 19200, "a": null}, {"d": "HR & Training", "m": "Jan", "n": 1, "b": 5200, "a": 5800}, {"d": "HR & Training", "m": "Feb", "n": 2, "b": 5500, "a": 5900}, {"d": "HR & Training", "m": "Mar", "n": 3, "b": 5700, "a": 6600}, {"d": "HR & Training", "m": "Apr", "n": 4, "b": 6000, "a": 6200}, {"d": "HR & Training", "m": "May", "n": 5, "b": 6200, "a": 6700}, {"d": "HR & Training", "m": "Jun", "n": 6, "b": 6400, "a": 7200}, {"d": "HR & Training", "m": "Jul", "n": 7, "b": 5200, "a": 5700}, {"d": "HR & Training", "m": "Aug", "n": 8, "b": 5500, "a": 6300}, {"d": "HR & Training", "m": "Sep", "n": 9, "b": 5700, "a": 6200}, {"d": "HR & Training", "m": "Oct", "n": 10, "b": 6000, "a": null}, {"d": "HR & Training", "m": "Nov", "n": 11, "b": 6200, "a": null}, {"d": "HR & Training", "m": "Dec", "n": 12, "b": 6400, "a": null}, {"d": "Sales", "m": "Jan", "n": 1, "b": 12000, "a": 11900}, {"d": "Sales", "m": "Feb", "n": 2, "b": 12500, "a": 12700}, {"d": "Sales", "m": "Mar", "n": 3, "b": 13100, "a": 13400}, {"d": "Sales", "m": "Apr", "n": 4, "b": 13600, "a": 13500}, {"d": "Sales", "m": "May", "n": 5, "b": 14100, "a": 14300}, {"d": "Sales", "m": "Jun", "n": 6, "b": 14700, "a": 14600}, {"d": "Sales", "m": "Jul", "n": 7, "b": 12000, "a": 12200}, {"d": "Sales", "m": "Aug", "n": 8, "b": 12500, "a": 13400}, {"d": "Sales", "m": "Sep", "n": 9, "b": 13100, "a": 13500}, {"d": "Sales", "m": "Oct", "n": 10, "b": 13600, "a": null}, {"d": "Sales", "m": "Nov", "n": 11, "b": 14100, "a": null}, {"d": "Sales", "m": "Dec", "n": 12, "b": 14700, "a": null}, {"d": "R&D", "m": "Jan", "n": 1, "b": 9000, "a": 8300}, {"d": "R&D", "m": "Feb", "n": 2, "b": 9400, "a": 8800}, {"d": "R&D", "m": "Mar", "n": 3, "b": 9800, "a": 11200}, {"d": "R&D", "m": "Apr", "n": 4, "b": 10200, "a": 10700}, {"d": "R&D", "m": "May", "n": 5, "b": 10600, "a": 11000}, {"d": "R&D", "m": "Jun", "n": 6, "b": 11000, "a": 10000}, {"d": "R&D", "m": "Jul", "n": 7, "b": 9000, "a": 9700}, {"d": "R&D", "m": "Aug", "n": 8, "b": 9400, "a": 8500}, {"d": "R&D", "m": "Sep", "n": 9, "b": 9800, "a": 9500}, {"d": "R&D", "m": "Oct", "n": 10, "b": 10200, "a": null}, {"d": "R&D", "m": "Nov", "n": 11, "b": 10600, "a": null}, {"d": "R&D", "m": "Dec", "n": 12, "b": 11000, "a": null}];
+								var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+								var DEPTS=[];DATA.forEach(function(r){if(DEPTS.indexOf(r.d)<0)DEPTS.push(r.d)});
+								var selM=document.getElementById("selM"),selD=document.getElementById("selD");
+								MONTHS.slice(0,9).forEach(function(m,i){selM.add(new Option(m,i+1,false,i==8))});
+								selD.add(new Option("All departments","ALL"));DEPTS.forEach(function(d){selD.add(new Option(d,d))});
+								function fmt(n){return Math.round(n).toLocaleString("en-US")}
+								function pct(x){return (x>=0?"+":"")+(x*100).toFixed(1)+"%"}
+								function agg(d,M){var b=0,a=0,fy=0;DATA.forEach(function(r){if(d!=="ALL"&&r.d!==d)return;fy+=r.b;if(r.n<=M){b+=r.b;a+=r.a}});
+									var k=Math.min(3,M),s=0;DATA.forEach(function(r){if(d!=="ALL"&&r.d!==d)return;if(r.n<=M&&r.n>M-3)s+=r.a});
+									var f=a+(s/k)*(12-M);return{b:b,a:a,v:a-b,vp:b?(a-b)/b:0,fy:fy,f:f,fp:fy?(f-fy)/fy:0}}
+								function status(vp){return vp>0.05?"OVER":(vp>0?"WATCH":"OK")}
+								function bars(M){var W=720,H=300,pl=60,pb=40,pt=10,n=DEPTS.length,mx=0,vals=DEPTS.map(function(d){var g=agg(d,M);mx=Math.max(mx,g.b,g.a);return g});
+									mx=Math.ceil(mx/20000)*20000;var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Budget vs actual by department">';
+									for(var i=0;i<=4;i++){var y=pt+(H-pt-pb)*(1-i/4);s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e5e5e5"/><text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#777">'+Math.round(mx*i/4/1000)+'k</text>'}
+									var gw=(W-pl)/n,bw=gw*0.3;vals.forEach(function(g,i){var x=pl+i*gw+gw*0.15,hb=(H-pt-pb)*g.b/mx,ha=(H-pt-pb)*g.a/mx;
+										s+='<rect x="'+x+'" y="'+(H-pb-hb)+'" width="'+bw+'" height="'+hb+'" fill="#9db4d0"><title>'+DEPTS[i]+' budget: '+fmt(g.b)+'</title></rect>';
+										s+='<rect x="'+(x+bw+3)+'" y="'+(H-pb-ha)+'" width="'+bw+'" height="'+ha+'" fill="#1f3a5f"><title>'+DEPTS[i]+' actual: '+fmt(g.a)+'</title></rect>';
+										s+='<text x="'+(x+bw)+'" y="'+(H-pb+16)+'" font-size="11" text-anchor="middle" fill="#444">'+DEPTS[i]+'</text>'});
+									return s+'</svg>'}
+								function line(d,M){var W=720,H=280,pl=60,pb=30,pt=10,mx=0,B=[],A=[];for(var m=1;m<=12;m++){var b=0,a=0,has=false;DATA.forEach(function(r){if((d==="ALL"||r.d===d)&&r.n===m){b+=r.b;if(r.a!==null&&m<=M){a+=r.a;has=true}}});B.push(b);A.push(has?a:null);mx=Math.max(mx,b,a)}
+									mx=Math.ceil(mx/10000)*10000;var X=function(i){return pl+(W-pl-10)*i/11},Y=function(v){return pt+(H-pt-pb)*(1-v/mx)};
+									var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Monthly budget vs actual">';
+									for(var i=0;i<=4;i++){var y=pt+(H-pt-pb)*(1-i/4);s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e5e5e5"/><text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#777">'+Math.round(mx*i/4/1000)+'k</text>'}
+									MONTHS.forEach(function(m,i){s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="#444">'+m+'</text>'});
+									var pb_=B.map(function(v,i){return X(i)+","+Y(v)}).join(" ");s+='<polyline fill="none" stroke="#9db4d0" stroke-width="3" points="'+pb_+'"/>';
+									var pa=[];A.forEach(function(v,i){if(v!==null)pa.push(X(i)+","+Y(v))});s+='<polyline fill="none" stroke="#c0392b" stroke-width="3" points="'+pa.join(" ")+'"/>';
+									A.forEach(function(v,i){if(v!==null)s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="#c0392b"><title>'+MONTHS[i]+' actual: '+fmt(v)+'</title></circle>'});
+									return s+'</svg>'}
+								function render(){var M=+selM.value,D=selD.value,g=agg(D,M);
+									document.getElementById("kpis").innerHTML=
+										'<div class="kpi"><small>YTD budget</small><b>'+fmt(g.b)+'</b></div>'+
+										'<div class="kpi"><small>YTD actual</small><b>'+fmt(g.a)+'</b></div>'+
+										'<div class="kpi"><small>Variance</small><b class="'+(g.v>0?"bad":"good")+'">'+pct(g.vp)+'</b></div>'+
+										'<div class="kpi"><small>Full-year forecast</small><b>'+fmt(g.f)+'</b></div>'+
+										'<div class="kpi"><small>Forecast vs budget</small><b class="'+(g.fp>0?"bad":"good")+'">'+pct(g.fp)+'</b></div>';
+									document.getElementById("c1").innerHTML=bars(M);
+									document.getElementById("t2").textContent="Monthly budget vs actual - "+(D==="ALL"?"all departments":D);
+									document.getElementById("c2").innerHTML=line(D,M);
+									var h='<thead><tr><th>Department</th><th>YTD budget</th><th>YTD actual</th><th>Variance</th><th>Var %</th><th>Forecast</th><th>Status</th></tr></thead><tbody>';
+									DEPTS.forEach(function(d){var x=agg(d,M),s=status(x.vp);h+='<tr><td>'+d+'</td><td>'+fmt(x.b)+'</td><td>'+fmt(x.a)+'</td><td>'+fmt(x.v)+'</td><td>'+pct(x.vp)+'</td><td>'+fmt(x.f)+'</td><td><span class="st '+s+'">'+s+'</span></td></tr>'});
+									document.getElementById("tbl").innerHTML=h+'</tbody>'}
+								selM.onchange=selD.onchange=render;render();
+								</script>
+
+					</div>
+				</div>
+
+	<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+</body>
+</html>
